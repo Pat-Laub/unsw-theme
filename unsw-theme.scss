@@ -204,3 +204,59 @@ details.code-fold:not([open]) {
   background: #d94827;
   border-radius: 2997px;
 }
+
+// Display environments -- definition, proof, question and friends.
+//
+// The decks carry these as bold run-in labels (`**Proof**`, `**Question**`),
+// which is a structure the typography never showed. These classes give them
+// the AMS treatment instead: an italic run-in label, a full stop, and the body
+// continuing on the same line. No box, no fill, no icon -- a rule and a label
+// are enough to separate a block, and anything heavier competes with the
+// annotation ink drawn over the slide in the lecture.
+//
+// The names are prefixed `env-` deliberately. Quarto claims `.proof`,
+// `.solution` and `.remark` for its own theorem environments and rewrites
+// those Divs into an AST node that filters/solutions.lua never sees, which
+// would leak worked answers into the student build. Prefixing keeps the whole
+// family out of that path; see the note at the top of that filter.
+$env-rule: rgba(56, 61, 61, 0.22);
+$env-label: #383D3D;
+
+.reveal .slides div[class*="env-"] {
+  border-left: 1px solid $env-rule;
+  padding-left: 0.7em;
+  margin: 0.7em 0;
+}
+
+// The label joins the first paragraph so it reads as a run-in, rather than
+// sitting on a line of its own the way a bare ::before on the div would.
+.reveal .slides div[class*="env-"] > :first-child::before {
+  font-style: italic;
+  font-weight: 400;
+  color: $env-label;
+  margin-right: 0.35em;
+}
+
+.reveal .slides .env-definition  > :first-child::before { content: "Definition."; }
+.reveal .slides .env-proof       > :first-child::before { content: "Proof."; }
+.reveal .slides .env-example     > :first-child::before { content: "Example."; }
+.reveal .slides .env-question    > :first-child::before { content: "Question."; }
+.reveal .slides .env-exercise    > :first-child::before { content: "Exercise."; }
+.reveal .slides .env-solution    > :first-child::before { content: "Solution."; }
+.reveal .slides .env-note        > :first-child::before { content: "Note."; }
+.reveal .slides .env-application > :first-child::before { content: "Application."; }
+
+// A qualified label -- `::: {.env-proof data-label="Proof for discrete r.v.s"}`
+// -- overrides the fixed text above. Module 1.1 needs this; most slides do not.
+.reveal .slides div[class*="env-"][data-label] > :first-child::before {
+  content: attr(data-label) ".";
+}
+
+// The tombstone. Floating it off the last child keeps it on the final line of
+// the proof, as amsthm does, and falls back to its own flush-right line when
+// that child is a display equation rather than a paragraph.
+.reveal .slides .env-proof > :last-child::after {
+  content: "\25A1";
+  float: right;
+  margin-left: 0.5em;
+}
