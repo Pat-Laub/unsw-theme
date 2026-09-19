@@ -223,10 +223,17 @@ $env-rule: #a8adad;
 $env-label: #383D3D;
 
 .reveal .slides div[class*="env-"] {
-  border-top: 1px solid $env-rule;
-  border-bottom: 1px solid $env-rule;
   padding: 0.5em 0;
   margin: 1.1em 0;
+}
+
+// Not the question-and-answer family. A worked answer is withheld by
+// visibility rather than deletion, so the space it will occupy is already
+// reserved -- the rules end up bracketing a blank gap, with the closing one
+// stranded far below the label.
+.reveal .slides div[class*="env-"]:not(.env-question):not(.env-exercise):not(.env-solution) {
+  border-top: 1px solid $env-rule;
+  border-bottom: 1px solid $env-rule;
 }
 
 // The label joins the first paragraph so it reads as a run-in, rather than
