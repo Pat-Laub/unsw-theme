@@ -208,34 +208,40 @@ details.code-fold:not([open]) {
 // Display environments -- definition, proof, question and friends.
 //
 // The decks carry these as bold run-in labels (`**Proof**`, `**Question**`),
-// which is a structure the typography never showed. These classes give them
-// the AMS treatment instead: an italic run-in label, a full stop, and the body
-// continuing on the same line. No box, no fill, no icon -- a rule and a label
-// are enough to separate a block, and anything heavier competes with the
-// annotation ink drawn over the slide in the lecture.
+// which is a structure the typography never showed. These classes delimit the
+// block with a rule above and below -- the convention a mathematics text uses
+// for a set-off result -- and open it with a small-caps run-in label. No box
+// and no fill: a tinted panel reads as a callout, and anything heavier
+// competes with the annotation ink drawn over the slide in the lecture.
 //
 // The names are prefixed `env-` deliberately. Quarto claims `.proof`,
 // `.solution` and `.remark` for its own theorem environments and rewrites
 // those Divs into an AST node that filters/solutions.lua never sees, which
 // would leak worked answers into the student build. Prefixing keeps the whole
 // family out of that path; see the note at the top of that filter.
-// A hairline at low opacity vanishes on a projector, so the rule is a solid
-// mid-grey at 3px: still quiet next to the yellow rail, but it reads as a
-// margin from the back of a theatre, which is the whole job of the thing.
-$env-rule: #b9bdbd;
+$env-rule: #a8adad;
 $env-label: #383D3D;
 
 .reveal .slides div[class*="env-"] {
-  border-left: 3px solid $env-rule;
-  padding-left: 0.9em;
+  border-top: 1px solid $env-rule;
+  border-bottom: 1px solid $env-rule;
+  padding: 0.5em 0;
   margin: 1.1em 0;
 }
 
 // The label joins the first paragraph so it reads as a run-in, rather than
 // sitting on a line of its own the way a bare ::before on the div would.
-// Letter-spaced small caps carry further than italic alone and stay out of
-// the way of the italics the prose now uses for defined terms.
+// Letter-spaced small caps carry further than italic at projector distance and
+// stay clear of the italics the prose now uses for defined terms.
+//
+// The text comes from a custom property rather than `attr()`: the pseudo-
+// element belongs to the child paragraph, and `attr()` only reads attributes
+// of its own originating element, so `attr(data-label)` on the div resolves to
+// an empty string here. Custom properties inherit, so this works -- and it
+// gives a per-slide override for free:
+//   ::: {.env-proof style="--env-label: 'Proof (left as exercise).'"}
 .reveal .slides div[class*="env-"] > :first-child::before {
+  content: var(--env-label, "");
   font-variant: small-caps;
   font-style: normal;
   font-weight: 600;
@@ -244,20 +250,14 @@ $env-label: #383D3D;
   margin-right: 0.45em;
 }
 
-.reveal .slides .env-definition  > :first-child::before { content: "Definition."; }
-.reveal .slides .env-proof       > :first-child::before { content: "Proof."; }
-.reveal .slides .env-example     > :first-child::before { content: "Example."; }
-.reveal .slides .env-question    > :first-child::before { content: "Question."; }
-.reveal .slides .env-exercise    > :first-child::before { content: "Exercise."; }
-.reveal .slides .env-solution    > :first-child::before { content: "Solution."; }
-.reveal .slides .env-note        > :first-child::before { content: "Note."; }
-.reveal .slides .env-application > :first-child::before { content: "Application."; }
-
-// A qualified label -- `::: {.env-proof data-label="Proof for discrete r.v.s"}`
-// -- overrides the fixed text above. Module 1.1 needs this; most slides do not.
-.reveal .slides div[class*="env-"][data-label] > :first-child::before {
-  content: attr(data-label) ".";
-}
+.reveal .slides .env-definition  { --env-label: "Definition."; }
+.reveal .slides .env-proof       { --env-label: "Proof."; }
+.reveal .slides .env-example     { --env-label: "Example."; }
+.reveal .slides .env-question    { --env-label: "Question."; }
+.reveal .slides .env-exercise    { --env-label: "Exercise."; }
+.reveal .slides .env-solution    { --env-label: "Solution."; }
+.reveal .slides .env-note        { --env-label: "Note."; }
+.reveal .slides .env-application { --env-label: "Application."; }
 
 // The tombstone. Floating it off the last child keeps it on the final line of
 // the proof, as amsthm does, and falls back to its own flush-right line when
