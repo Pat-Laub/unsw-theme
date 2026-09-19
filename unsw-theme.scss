@@ -219,22 +219,29 @@ details.code-fold:not([open]) {
 // those Divs into an AST node that filters/solutions.lua never sees, which
 // would leak worked answers into the student build. Prefixing keeps the whole
 // family out of that path; see the note at the top of that filter.
-$env-rule: rgba(56, 61, 61, 0.22);
+// A hairline at low opacity vanishes on a projector, so the rule is a solid
+// mid-grey at 3px: still quiet next to the yellow rail, but it reads as a
+// margin from the back of a theatre, which is the whole job of the thing.
+$env-rule: #b9bdbd;
 $env-label: #383D3D;
 
 .reveal .slides div[class*="env-"] {
-  border-left: 1px solid $env-rule;
-  padding-left: 0.7em;
-  margin: 0.7em 0;
+  border-left: 3px solid $env-rule;
+  padding-left: 0.9em;
+  margin: 1.1em 0;
 }
 
 // The label joins the first paragraph so it reads as a run-in, rather than
 // sitting on a line of its own the way a bare ::before on the div would.
+// Letter-spaced small caps carry further than italic alone and stay out of
+// the way of the italics the prose now uses for defined terms.
 .reveal .slides div[class*="env-"] > :first-child::before {
-  font-style: italic;
-  font-weight: 400;
+  font-variant: small-caps;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: $env-label;
-  margin-right: 0.35em;
+  margin-right: 0.45em;
 }
 
 .reveal .slides .env-definition  > :first-child::before { content: "Definition."; }
