@@ -267,3 +267,47 @@ $env-label: #383D3D;
   float: right;
   margin-left: 0.5em;
 }
+
+// The distribution spec.
+//
+// Every distribution in Module 1.2 is the same record -- notation, parameters,
+// density, moments, application -- but each one had been written out by hand as
+// bold run-in labels, so the wording drifted (`Probability density function`,
+// `Probability Density Function`, `density`; `Mean`, `mean`; `Variance`,
+// `variance:`; `m.g.f`, `Moment generating function`) and the grouping drifted
+// with it: some slides gave the mean its own block, others ran mean, variance
+// and m.g.f. together inside one bullet.
+//
+// Writing the record as a Markdown definition list makes it a table of fields
+// instead of a paragraph that happens to start in bold: the label column is set
+// once here, so no slide can spell it differently, and every distribution lands
+// in the same shape. Labels are right-aligned against the rule of the value
+// column, which is what makes a stack of them read as a spec rather than a list.
+.reveal .slides dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.1em;
+  row-gap: 0.5em;
+  margin: 0.8em 0;
+  align-items: baseline;
+}
+
+.reveal .slides dl > dt {
+  font-variant: small-caps;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: right;
+  color: #383D3D;
+}
+
+.reveal .slides dl > dd {
+  margin: 0;
+}
+
+// A display equation as a field value should sit on the text baseline of its
+// label, not be centred in the column the way KaTeX would place it.
+.reveal .slides dl > dd .math.display {
+  margin: 0;
+  text-align: left;
+}
