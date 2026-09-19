@@ -283,12 +283,18 @@ $env-label: #383D3D;
 // once here, so no slide can spell it differently, and every distribution lands
 // in the same shape. Labels are right-aligned against the rule of the value
 // column, which is what makes a stack of them read as a spec rather than a list.
+//
+// Both columns size to their content and the block is centred: a `1fr` value
+// column would stretch to the slide edge, leaving a one-line value like
+// `lambda > 0` trailing half a slide of blank to its right.
 .reveal .slides dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, max-content);
   column-gap: 1.1em;
   row-gap: 0.5em;
-  margin: 0.8em 0;
+  margin: 0.8em auto;
+  width: max-content;
+  max-width: 100%;
   align-items: baseline;
 }
 
