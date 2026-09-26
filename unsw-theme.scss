@@ -76,6 +76,28 @@ $stage-rail-background: $unsw-yellow;
 .text-purple  { color: #bf0040 !important; }
 .text-brown   { color: #bf8040 !important; }
 
+// Booktabs rules, matching the Typst tutorials: heavy top and bottom, a light
+// rule under the header, nothing between body rows. Reveal's default ruled every
+// row alike, and its bold <th> is lost on headers that are all KaTeX.
+.reveal .slides table {
+  border-top: 0.08em solid currentColor;
+  border-bottom: 0.08em solid currentColor;
+
+  th,
+  td {
+    border-bottom: none;
+    padding: 0.15em 0.7em;
+  }
+
+  thead th {
+    border-bottom: 0.04em solid currentColor;
+    padding-bottom: 0.25em;
+  }
+
+  tbody tr:first-child td { padding-top: 0.3em; }
+  tbody tr:last-child td { padding-bottom: 0.3em; }
+}
+
 // Beamer's `\begin{tabular}{|l|cc|}` with \hline between every row draws a
 // fully boxed table; pandoc keeps the cells but drops the rules, since
 // Markdown has no way to spell them. Mark such a table .table-bordered to
