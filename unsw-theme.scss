@@ -205,6 +205,11 @@ details.code-fold:not([open]) {
   }
 }
 
+// The rest of the paragraph waits for the formula's last step, as in Beamer.
+.reveal :has(.math-step.fragment:not(.visible)) + .math-steps-after {
+  visibility: hidden;
+}
+
 // Assumed-knowledge recall slides. The pale background alone is too subtle to
 // notice from the back of a theatre, so the title also carries a badge and a
 // coloured rule down its left edge.
