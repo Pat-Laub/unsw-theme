@@ -210,9 +210,10 @@ details.code-fold:not([open]) {
   // Hide a copy once a later one is on screen. The second selector is for the
   // handout: filters/solutions.lua strips .fragment off the steps inside a
   // blanked answer, and with no steps left to fire only the last copy (the
-  // complete formula) should show.
+  // complete formula) should show. A step that is itself a blanked answer
+  // (\solution{} in the formula) never shows, so it hides nothing.
   > .math-step:has(~ .math-step.visible),
-  > .math-step:has(~ .math-step:not(.fragment)) {
+  > .math-step:has(~ .math-step:not(.fragment):not(.solution-hidden):not(.solution-placeholder)) {
     visibility: hidden;
   }
 
