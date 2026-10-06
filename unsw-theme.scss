@@ -58,6 +58,24 @@ $stage-rail-background: $unsw-yellow;
   min-height: 0.75em;
 }
 
+// Reveal's slide and list boxes are blocks, so make every ancestor of a vfill
+// a flex column; a list item ending in one then takes the spare height.
+.reveal .slides section:has(.lecture-vfill) {
+  display: flex !important;
+  flex-direction: column;
+}
+.reveal .slides section:has(.lecture-vfill) > :is(ul, ol):has(.lecture-vfill) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.reveal .slides section :is(ul, ol) > li:has(> .lecture-vfill) {
+  flex: 1 1 0;
+}
+.reveal .slides section > .lecture-vfill {
+  flex: 1 1 0;
+}
+
 // Screen-readable equivalents of the named xcolor values used by the source
 // Beamer decks. These classes are emitted for prose; colour commands inside
 // equations remain native LaTeX so KaTeX can colour individual symbols.
