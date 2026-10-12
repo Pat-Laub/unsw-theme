@@ -293,6 +293,7 @@ $env-label: #383D3D;
 }
 
 .reveal .slides .env-definition  { --env-label: "Definition."; }
+.reveal .slides .env-theorem     { --env-label: "Theorem."; }
 .reveal .slides .env-proof       { --env-label: "Proof."; }
 .reveal .slides .env-example     { --env-label: "Example."; }
 .reveal .slides .env-question    { --env-label: "Question."; }
@@ -308,6 +309,16 @@ $env-label: #383D3D;
   content: "\25A1";
   float: right;
   margin-left: 0.5em;
+}
+
+// Theorems and definitions end with the same box turned through 45 degrees,
+// scaled so the diamond is no taller than the box.
+.reveal .slides .env-theorem > :last-child::after,
+.reveal .slides .env-definition > :last-child::after {
+  content: "\25A1";
+  float: right;
+  margin-left: 0.5em;
+  transform: rotate(45deg) scale(0.75);
 }
 
 // The distribution spec.
