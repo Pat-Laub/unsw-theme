@@ -59,8 +59,11 @@ $stage-rail-background: $unsw-yellow;
 }
 
 // Reveal's slide and list boxes are blocks, so make every ancestor of a vfill
-// a flex column; a list item ending in one then takes the spare height.
-.reveal .slides section:has(.lecture-vfill) {
+// a flex column; a list item ending in one then takes the spare height. Reveal's
+// print stylesheet forces every section to a block, so the PDF needs the
+// heavier selector or it prints with no vfill at all.
+.reveal .slides section:has(.lecture-vfill),
+html.reveal-print .reveal .slides section:has(.lecture-vfill) {
   display: flex !important;
   flex-direction: column;
 }
