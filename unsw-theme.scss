@@ -101,7 +101,6 @@ html.reveal-print .reveal .slides section:has(.lecture-vfill) {
 // rule under the header, nothing between body rows. Reveal's default ruled every
 // row alike, and its bold <th> is lost on headers that are all KaTeX.
 .reveal .slides table {
-  margin-block: 0.8em;
   border-top: 0.08em solid currentColor;
   border-bottom: 0.08em solid currentColor;
 
