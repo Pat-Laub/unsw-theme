@@ -218,6 +218,8 @@ details.code-fold:not([open]) {
   > .math-step:has(~ .math-step.visible),
   > .math-step:has(~ .math-step:not(.fragment):not(.solution-hidden):not(.solution-placeholder)) {
     visibility: hidden;
+    // Wait out reveal's 0.2s fragment fade, or the shared lines blink.
+    transition: visibility 0s 0.2s;
   }
 
   // Inline maths keeps its place in the sentence; a display formula is a block
