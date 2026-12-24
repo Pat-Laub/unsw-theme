@@ -32,7 +32,8 @@ It is look only: course content classes (Beamer compatibility, solutions,
 theorem environments) belong to the course that uses them.
 
 Everything is a `!default` where a course might reasonably differ, so a course
-can set its own fonts or accent above this layer without editing it.
+can set its own fonts above this layer without editing it. The two text colours
+and the stage's hooks are not, as Quarto 2.0.55 would use the stage's own.
 
 ## Releasing
 
