@@ -6,14 +6,19 @@
 // course that uses them.
 
 $body-bg: #ffffff !default;
-$link-color: #d94827 !default;
-$mainColor: #383D3D !default;
+// The stage has defaults of its own for these two and the hooks below, and
+// Quarto 2.0.55 reads them first, so these cannot be `!default`.
+$link-color: #d94827;
+$mainColor: #383D3D;
 // What this look used to inherit from reveal's serif base theme.
 $body-color: #000 !default;
 $selection-bg: #26351c !default;
 $overlayElementBgColor: 0, 0, 0 !default;
 $overlayElementFgColor: 240, 240, 240 !default;
 $headingColor: #383D3D !default;
+// Quarto 2's names for the same colours.
+$main-color: $mainColor !default;
+$heading-color: $headingColor !default;
 
 // Normal-weight headings like both UNSW courses (Quarto's default is 600).
 $presentation-heading-font-weight: 400 !default;
@@ -35,8 +40,8 @@ $unsw-yellow: #fedc00 !default;
 $unsw-polygon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='%23fedc00'/%3E%3C/svg%3E" !default;
 
 // The two hooks the stage exposes.
-$stage-artwork-image: url("#{$unsw-polygon}") !default;
-$stage-rail-background: $unsw-yellow !default;
+$stage-artwork-image: url("#{$unsw-polygon}");
+$stage-rail-background: $unsw-yellow;
 
 /*-- scss:rules --*/
 
