@@ -6,10 +6,8 @@
 // course that uses them.
 
 $body-bg: #ffffff !default;
-// The stage has defaults of its own for these two and the hooks below, and
-// Quarto 2.0.55 reads them first, so these cannot be `!default`.
-$link-color: #d94827;
-$mainColor: #383D3D;
+$link-color: #d94827 !default;
+$mainColor: #383D3D !default;
 // What this look used to inherit from reveal's serif base theme.
 $body-color: #000 !default;
 $selection-bg: #26351c !default;
@@ -40,8 +38,8 @@ $unsw-yellow: #fedc00 !default;
 $unsw-polygon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='%23fedc00'/%3E%3C/svg%3E" !default;
 
 // The two hooks the stage exposes.
-$stage-artwork-image: url("#{$unsw-polygon}");
-$stage-rail-background: $unsw-yellow;
+$stage-artwork-image: url("#{$unsw-polygon}") !default;
+$stage-rail-background: $unsw-yellow !default;
 
 /*-- scss:rules --*/
 
