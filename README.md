@@ -42,6 +42,26 @@ format:
     respect-user-color-scheme: true
 ```
 
+`pagella/` holds the text font, TeX Gyre Pagella, and the same letters for KaTeX's
+maths. List its three files in both formats and pin KaTeX to the version the
+metrics were made for:
+
+```yaml
+project:
+  resources:
+    - /unsw-theme/pagella/fonts/
+format:
+  html:      # and lecture-slides-revealjs
+    theme: [unsw-theme/pagella/fonts.scss, ...]
+    css: unsw-theme/pagella/katex-pagella.css
+    include-in-header: unsw-theme/pagella/pagella-metrics.html
+html-math-method:
+  method: katex
+  url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+```
+
+The files are built by the scripts in ACTL2131.
+
 It is look only: course content classes (Beamer compatibility, solutions,
 theorem environments) belong to the course that uses them.
 
