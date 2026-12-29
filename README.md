@@ -17,7 +17,7 @@ This is not a Quarto extension — it is a stylesheet and a logo, so it is
 vendored as a plain directory rather than through `_extensions/`:
 
 ```sh
-git subtree add --prefix=unsw-theme <repo> unsw-theme-v1.0.0 --squash
+git subtree add --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git unsw-theme-v3.2.0 --squash
 ```
 
 ```yaml
@@ -60,7 +60,9 @@ html-math-method:
   url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
 ```
 
-The files are built by the scripts in ACTL2131.
+The files are built by the scripts in ACTL2131. TeX Gyre Pagella is under the GUST
+Font License, and Source Sans 3, which `fonts.scss` also embeds, under the SIL Open
+Font License.
 
 It is look only: course content classes (Beamer compatibility, solutions,
 theorem environments) belong to the course that uses them.
@@ -74,4 +76,4 @@ can set its own fonts or accent above this layer without editing it.
 git tag unsw-theme-v1.0.0 && git push --tags
 ```
 
-Consumers refresh with `git subtree pull --prefix=unsw-theme <repo> <tag> --squash`.
+Consumers refresh with `git subtree pull --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git <tag> --squash`.
