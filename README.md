@@ -57,7 +57,7 @@ format:
     include-in-header: unsw-theme/pagella/pagella-metrics.html
 html-math-method:
   method: katex
-  url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+  url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
 ```
 
 The files are built by the scripts in ACTL2131. TeX Gyre Pagella is under the GUST
