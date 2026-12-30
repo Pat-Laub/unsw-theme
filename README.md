@@ -60,9 +60,10 @@ html-math-method:
   url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
 ```
 
-The files are built by the scripts in ACTL2131. TeX Gyre Pagella is under the GUST
-Font License, and Source Sans 3, which `fonts.scss` also embeds, under the SIL Open
-Font License.
+The files are built by the scripts in ACTL2131. The MIT licence here doesn't cover
+the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
+which `fonts.scss` also embeds, is under the SIL Open Font License, and the logo is
+UNSW's.
 
 It is look only: course content classes (Beamer compatibility, solutions,
 theorem environments) belong to the course that uses them.
