@@ -1,3 +1,5 @@
+import base64
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -56,6 +58,25 @@ class HoldsOnlyWhatKaTeXDraws(unittest.TestCase):
                 # Pagella has no moustaches.
                 self.assertEqual(katex - held, {0x23B0, 0x23B1})
                 self.assertLess(font.stat().st_size, 40_000)
+
+
+def faces(stylesheet):
+    """Each @font-face rule's family, style and weight, and its source."""
+    rules = re.findall(r"@font-face \{(.*?)\n\}", (FONTS.parent / stylesheet).read_text(), re.S)
+    return {tuple(re.findall(r"font-(?:family|style|weight): (.*?);", rule)):
+            re.search(r'url\("(.*?)"\)', rule)[1] for rule in rules}
+
+
+class WebPagesLoadTextFontsAsFiles(unittest.TestCase):
+    # fonts.scss would go into both the light and the dark theme of a web page.
+    def test_fonts_css_has_the_faces_of_fonts_scss(self):
+        embedded, linked = faces("fonts.scss"), faces("fonts.css")
+        self.assertEqual(len(linked), 5)
+        self.assertEqual(linked.keys(), embedded.keys())
+        for face, source in linked.items():
+            with self.subTest(face=face):
+                self.assertEqual((FONTS.parent / source).read_bytes(),
+                                 base64.b64decode(embedded[face].partition(",")[2]))
 
 
 if __name__ == "__main__":
