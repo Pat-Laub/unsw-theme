@@ -49,7 +49,8 @@ format:
 `pagella/` holds the text font, TeX Gyre Pagella, and the same letters for KaTeX's
 maths. Slides have the text font built in, from `fonts.scss`. Web pages load it from
 `fonts.css` instead, so that they appear sooner. `katex/` holds KaTeX itself, in the
-version the metrics were made for:
+version the metrics were made for. `pagella-metrics.html` also has the browser fetch the
+two main maths fonts straight away, from `/unsw-theme/` at the top of the site:
 
 ```yaml
 project:
