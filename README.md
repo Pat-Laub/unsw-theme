@@ -50,7 +50,8 @@ format:
 maths. Slides have the text font built in, from `fonts.scss`. Web pages load it from
 `fonts.css` instead, so that they appear sooner. `katex/` holds KaTeX itself, in the
 version the metrics were made for. `pagella-metrics.html` also has the browser fetch the
-two main maths fonts straight away, from `/unsw-theme/` at the top of the site:
+two main maths fonts straight away, from `/unsw-theme/` at the top of the site, and
+`fonts.html` does the same for a web page's text and icons:
 
 ```yaml
 project:
@@ -60,7 +61,7 @@ project:
 format:
   html:
     css: [unsw-theme/pagella/fonts.css, unsw-theme/pagella/katex-pagella.css]
-    include-in-header: unsw-theme/pagella/pagella-metrics.html
+    include-in-header: [unsw-theme/pagella/fonts.html, unsw-theme/pagella/pagella-metrics.html]
   lecture-slides-revealjs:
     theme: [unsw-theme/pagella/fonts.scss, ...]
     css: unsw-theme/pagella/katex-pagella.css
