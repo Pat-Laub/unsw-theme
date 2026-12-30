@@ -1,0 +1,12 @@
+{
+  "name": "unsw-theme-tests",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:fonts && playwright test",
+    "test:fonts": "uv run -q --with fonttools --with brotli python tests/test_pagella_fonts.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "katex": "0.19.5"
+  }
+}

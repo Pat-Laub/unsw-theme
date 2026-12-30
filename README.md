@@ -13,8 +13,9 @@ $stage-rail-background: $unsw-yellow;
 
 ## Using it
 
-This is not a Quarto extension — it is a stylesheet and a logo, so it is
-vendored as a plain directory rather than through `_extensions/`:
+This is not a Quarto extension — it is a stylesheet and a logo, so the
+`unsw-theme/` folder here is vendored as a plain directory rather than through
+`_extensions/`:
 
 ```sh
 git subtree add --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git <tag> --squash
@@ -63,8 +64,7 @@ html-math-method:
   url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
 ```
 
-The files are built by the scripts in ACTL2131. The MIT licence here doesn't cover
-the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
+The MIT licence here doesn't cover the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
 which `fonts.scss` also embeds, is under the SIL Open Font License, and the logo is
 UNSW's.
 
@@ -74,10 +74,30 @@ theorem environments) belong to the course that uses them.
 Everything is a `!default` where a course might reasonably differ, so a course
 can set its own fonts or accent above this layer without editing it.
 
-## Releasing
+## Rebuilding Pagella
+
+After a new KaTeX or TeX Gyre Pagella, with TeX Live and [uv](https://docs.astral.sh/uv/)
+installed:
 
 ```sh
-git tag vX.Y.Z && git push --tags
+npm install     # the KaTeX that the metrics are made for
+uv run --with fonttools --with brotli python scripts/build_pagella_fonts.py \
+  "$(kpsewhich texgyrepagella-math.otf)" unsw-theme/pagella/fonts
+uv run --with fonttools --with brotli python scripts/build_pagella_metrics.py \
+  "$(kpsewhich texgyrepagella-math.otf)" node_modules/katex/dist/katex.min.js \
+  unsw-theme/pagella/pagella-metrics.html
+uv run --with 'fonttools[woff]' scripts/embed_fonts.py
 ```
 
-Consumers refresh with `git subtree pull --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git <tag> --squash`.
+## Testing
+
+```sh
+npm install     # first time
+npx playwright install chromium firefox webkit
+npm test
+```
+
+## Releasing
+
+Commit, then run `release-extension X.Y.Z`, which tags the `unsw-theme/` folder on its
+own. Projects pick the release up with `update-extensions`.
