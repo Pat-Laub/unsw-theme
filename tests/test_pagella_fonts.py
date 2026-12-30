@@ -1,5 +1,6 @@
 import base64
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -77,6 +78,19 @@ class WebPagesLoadTextFontsAsFiles(unittest.TestCase):
             with self.subTest(face=face):
                 self.assertEqual((FONTS.parent / source).read_bytes(),
                                  base64.b64decode(embedded[face].partition(",")[2]))
+
+
+    def test_fonts_html_asks_for_files_the_stylesheets_use(self):
+        asked = re.findall(r'<link rel="preload" href="/([^"]+)" as="font" type="font/woff2?" crossorigin>',
+                           (ROOT / "unsw-theme/pagella/fonts.html").read_text())
+        css = (ROOT / "unsw-theme/pagella/fonts.css").read_text()
+        share = subprocess.run(["quarto", "--paths"], capture_output=True, text=True, check=True).stdout.split()[1]
+        icons = (Path(share) / "formats/html/bootstrap/dist/bootstrap-icons.css").read_text()
+        self.assertEqual([address.rpartition("/")[0] for address in asked],
+                         ["unsw-theme/pagella/fonts"] * 3 + ["site_libs/bootstrap"])
+        for address in asked[:3]:
+            self.assertIn(f'url("fonts/{address.rpartition("/")[2]}")', css)
+        self.assertIn(f'url("./{asked[3].rpartition("/")[2]}")', icons)
 
 
 if __name__ == "__main__":
