@@ -110,6 +110,16 @@ test('hats stay centred above their symbols at every slide scale', async ({ page
   }
 });
 
+test('the main maths fonts are asked for before any maths is drawn', async ({ page }) => {
+  const asked = [];
+  page.on('request', request => {
+    if (request.resourceType() === 'font') asked.push(request.url().split('/').pop());
+  });
+  await openPage(page);
+  await expect.poll(() => asked.toSorted())
+    .toEqual(['PagellaKaTeXMain-Regular.woff2', 'PagellaKaTeXMath-Italic.woff2']);
+});
+
 // KaTeX draws the \not slash from U+E020, a private-use slot in its own Main
 // face, and overlaps it onto the following relation with \mathrlap. Pagella has
 // no such slot, so with katex-pagella.css in force the slash silently vanished
