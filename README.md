@@ -48,13 +48,14 @@ format:
 
 `pagella/` holds the text font, TeX Gyre Pagella, and the same letters for KaTeX's
 maths. Slides have the text font built in, from `fonts.scss`. Web pages load it from
-`fonts.css` instead, so that they appear sooner. Pin KaTeX to the version the metrics
-were made for:
+`fonts.css` instead, so that they appear sooner. `katex/` holds KaTeX itself, in the
+version the metrics were made for:
 
 ```yaml
 project:
   resources:
     - /unsw-theme/pagella/fonts/
+    - /unsw-theme/katex/
 format:
   html:
     css: [unsw-theme/pagella/fonts.css, unsw-theme/pagella/katex-pagella.css]
@@ -65,10 +66,13 @@ format:
     include-in-header: unsw-theme/pagella/pagella-metrics.html
 html-math-method:
   method: katex
-  url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
+  url: "../unsw-theme/katex/"
 ```
 
-The MIT licence here doesn't cover the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
+Quarto writes that address into each page as it is, so it suits pages one folder down.
+A page at the top of the site needs `unsw-theme/katex/` in its own front matter.
+
+The MIT licence here doesn't cover KaTeX, which has its own in `katex/`, the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
 which `fonts.scss` and `fonts.css` also hold, is under the SIL Open Font License, and the logo is
 UNSW's.
 
@@ -85,6 +89,9 @@ installed:
 
 ```sh
 npm install     # the KaTeX that the metrics are made for
+cp node_modules/katex/dist/katex.min.{js,css} unsw-theme/katex/
+cp node_modules/katex/dist/contrib/auto-render.min.js unsw-theme/katex/contrib/
+cp node_modules/katex/dist/fonts/*.woff2 unsw-theme/katex/fonts/
 uv run --with fonttools --with brotli python scripts/build_pagella_fonts.py \
   "$(kpsewhich texgyrepagella-math.otf)" node_modules/katex/dist/katex.min.js \
   unsw-theme/pagella/fonts
