@@ -29,6 +29,9 @@ format:
       - _extensions/Pat-Laub/annotate/annotate.scss
 ```
 
+For dark slides, list `unsw-theme/unsw-theme-dark.scss` straight after
+`unsw-theme.scss`, and add `highlight-style: github-dark`.
+
 For the course's web pages, `unsw-web.scss` puts the same colours on the
 `Pat-Laub/lecture-webpages` extension, and `unsw-web-dark.scss` does the same for its dark
 page, in place of the extension's own `lecture-webpages-dark.scss`:
