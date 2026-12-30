@@ -17,7 +17,7 @@ This is not a Quarto extension — it is a stylesheet and a logo, so it is
 vendored as a plain directory rather than through `_extensions/`:
 
 ```sh
-git subtree add --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git unsw-theme-v3.2.0 --squash
+git subtree add --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git <tag> --squash
 ```
 
 ```yaml
@@ -74,7 +74,7 @@ can set its own fonts or accent above this layer without editing it.
 ## Releasing
 
 ```sh
-git tag unsw-theme-v1.0.0 && git push --tags
+git tag vX.Y.Z && git push --tags
 ```
 
 Consumers refresh with `git subtree pull --prefix=unsw-theme https://github.com/Pat-Laub/unsw-theme.git <tag> --squash`.
