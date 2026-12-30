@@ -47,15 +47,19 @@ format:
 ```
 
 `pagella/` holds the text font, TeX Gyre Pagella, and the same letters for KaTeX's
-maths. List its three files in both formats and pin KaTeX to the version the
-metrics were made for:
+maths. Slides have the text font built in, from `fonts.scss`. Web pages load it from
+`fonts.css` instead, so that they appear sooner. Pin KaTeX to the version the metrics
+were made for:
 
 ```yaml
 project:
   resources:
     - /unsw-theme/pagella/fonts/
 format:
-  html:      # and lecture-slides-revealjs
+  html:
+    css: [unsw-theme/pagella/fonts.css, unsw-theme/pagella/katex-pagella.css]
+    include-in-header: unsw-theme/pagella/pagella-metrics.html
+  lecture-slides-revealjs:
     theme: [unsw-theme/pagella/fonts.scss, ...]
     css: unsw-theme/pagella/katex-pagella.css
     include-in-header: unsw-theme/pagella/pagella-metrics.html
@@ -65,7 +69,7 @@ html-math-method:
 ```
 
 The MIT licence here doesn't cover the fonts or the logo: TeX Gyre Pagella is under the GUST Font License, Source Sans 3,
-which `fonts.scss` also embeds, is under the SIL Open Font License, and the logo is
+which `fonts.scss` and `fonts.css` also hold, is under the SIL Open Font License, and the logo is
 UNSW's.
 
 It is look only: course content classes (Beamer compatibility, solutions,
