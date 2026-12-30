@@ -3,14 +3,16 @@
 
 The script remaps Unicode Mathematical Alphanumeric Symbols from TeX Gyre
 Pagella Math into the ASCII slots that KaTeX addresses through its Main and
-Math font families.
+Math font families, and drops the characters KaTeX cannot lay out.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
+from fontTools import subset
 from fontTools.misc.transform import Offset
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -176,6 +178,22 @@ def draw_not_slash(font: TTFont) -> None:
             table.cmap[NOT_SLASH["slot"]] = dest
 
 
+def katex_characters(katex_js: Path) -> set[int]:
+    """The characters KaTeX has metrics for in its Main and Math faces."""
+    text = katex_js.read_text(encoding="utf-8")
+    tables = re.findall(r'"(?:Main|Math)-\w+":\{([^}]*)\}', text)
+    return {int(code) for table in tables for code in re.findall(r"(\d+):\[", table)}
+
+
+def keep_characters(font: TTFont, characters: set[int]) -> None:
+    # KaTeX has its own metrics, so it never reads MATH.
+    options = subset.Options(bidi_closure=False)
+    options.drop_tables += ["MATH", "FFTM"]
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=characters)
+    subsetter.subset(font)
+
+
 def rename_font(font: TTFont, family: str, subfamily: str) -> None:
     names = font["name"].names
     full = f"{family} {subfamily}"
@@ -189,7 +207,7 @@ def rename_font(font: TTFont, family: str, subfamily: str) -> None:
 
 
 def build(source: Path, output: Path, family: str, subfamily: str,
-          style: str | None) -> None:
+          style: str | None, characters: set[int]) -> None:
     font = TTFont(source)
     alias_accents(font)
     respace_accents(font)
@@ -204,6 +222,7 @@ def build(source: Path, output: Path, family: str, subfamily: str,
                 glyph = best.get(source_codepoint)
                 if glyph:
                     table.cmap[target] = glyph
+    keep_characters(font, characters)
     rename_font(font, family, subfamily)
     font.flavor = "woff2"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -213,8 +232,10 @@ def build(source: Path, output: Path, family: str, subfamily: str,
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
+    parser.add_argument("katex_js", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    characters = katex_characters(args.katex_js)
 
     jobs = [
         ("PagellaKaTeXMain-Regular.woff2", "Pagella KaTeX Main", "Regular", None),
@@ -225,7 +246,7 @@ def main() -> None:
         ("PagellaKaTeXMath-BoldItalic.woff2", "Pagella KaTeX Math", "Bold Italic", "bolditalic"),
     ]
     for filename, family, subfamily, style in jobs:
-        build(args.source, args.output / filename, family, subfamily, style)
+        build(args.source, args.output / filename, family, subfamily, style, characters)
 
 
 if __name__ == "__main__":

@@ -82,7 +82,8 @@ installed:
 ```sh
 npm install     # the KaTeX that the metrics are made for
 uv run --with fonttools --with brotli python scripts/build_pagella_fonts.py \
-  "$(kpsewhich texgyrepagella-math.otf)" unsw-theme/pagella/fonts
+  "$(kpsewhich texgyrepagella-math.otf)" node_modules/katex/dist/katex.min.js \
+  unsw-theme/pagella/fonts
 uv run --with fonttools --with brotli python scripts/build_pagella_metrics.py \
   "$(kpsewhich texgyrepagella-math.otf)" node_modules/katex/dist/katex.min.js \
   unsw-theme/pagella/pagella-metrics.html
